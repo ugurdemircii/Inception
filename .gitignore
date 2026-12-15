@@ -1,1 +1,7 @@
 .DS_Store
+.env
+srcs/.env
+secrets/
+.env
+srcs/.env
+secrets/
