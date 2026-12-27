@@ -4,6 +4,9 @@ services:
     image: mariadb
     container_name: mariadb
     env_file: .env
+    secrets:
+      - db_password
+      - db_root_password
     volumes:
       - mariadb_data:/var/lib/mysql
     networks:
@@ -15,6 +18,9 @@ services:
     image: wordpress
     container_name: wordpress
     env_file: .env
+    secrets:
+      - db_password
+      - credentials
     volumes:
       - wordpress_data:/var/www/html
     networks:
@@ -38,19 +44,27 @@ services:
       - wordpress
     restart: always
 
+secrets:
+  db_password:
+    file: ../secrets/db_password.txt
+  db_root_password:
+    file: ../secrets/db_root_password.txt
+  credentials:
+    file: ../secrets/credentials.txt
+
 volumes:
   mariadb_data:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: /home/${LOGIN}/data/mariadb
+      device: ${HOME}/data/mariadb
   wordpress_data:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: /home/${LOGIN}/data/wordpress
+      device: ${HOME}/data/wordpress
 
 networks:
   inception:

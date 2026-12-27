@@ -1,5 +1,5 @@
 COMPOSE_FILE = srcs/docker-compose.yml
-DATA_DIR = /home/udemirci/data
+DATA_DIR = $(HOME)/data
 
 all: up
 
@@ -10,6 +10,13 @@ up:
 down:
 	docker compose -f $(COMPOSE_FILE) down
 
+clean:
+	docker compose -f $(COMPOSE_FILE) down -v --rmi all
+
+fclean: clean
+	docker system prune -af
+	sudo rm -rf $(DATA_DIR)/mariadb $(DATA_DIR)/wordpress
+
 re: down up
 
-.PHONY: all up down re
+.PHONY: all up down clean fclean re
