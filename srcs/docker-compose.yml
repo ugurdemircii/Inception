@@ -4,6 +4,10 @@ services:
     image: mariadb
     container_name: mariadb
     env_file: .env
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - inception
     restart: always
 
   wordpress:
@@ -11,6 +15,10 @@ services:
     image: wordpress
     container_name: wordpress
     env_file: .env
+    volumes:
+      - wordpress_data:/var/www/html
+    networks:
+      - inception
     depends_on:
       - mariadb
     restart: always
@@ -22,6 +30,28 @@ services:
     env_file: .env
     ports:
       - "443:443"
+    volumes:
+      - wordpress_data:/var/www/html
+    networks:
+      - inception
     depends_on:
       - wordpress
     restart: always
+
+volumes:
+  mariadb_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/${LOGIN}/data/mariadb
+  wordpress_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/${LOGIN}/data/wordpress
+
+networks:
+  inception:
+    driver: bridge
